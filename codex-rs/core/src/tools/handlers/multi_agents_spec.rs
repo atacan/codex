@@ -671,15 +671,13 @@ fn spawn_agent_tool_description(
     let inherited_model_guidance = inherited_model_guidance.unwrap_or_default();
 
     let tool_description = format!(
-        r#"
-        {agent_role_guidance}
-        Spawn a sub-agent for a well-scoped task. {return_value_description} {inherited_model_guidance}"#
+        r#"{agent_role_guidance}
+Spawn a sub-agent for a well-scoped task. {return_value_description} {inherited_model_guidance}"#
     );
 
     if let Some(usage_hint_text) = usage_hint_text {
         return format!(
-            r#"
-        {tool_description}
+            r#"{tool_description}
 {usage_hint_text}"#
         );
     }
@@ -689,8 +687,7 @@ fn spawn_agent_tool_description(
         })
         .unwrap_or_default();
     format!(
-        r#"
-        {tool_description}
+        r#"{tool_description}
 This spawn_agent tool provides you access to sub-agents that inherit your current model by default. Do not set the `model` field unless the user explicitly asks for a different model. You should follow the rules and guidelines below to use this tool.
 
 Do not spawn sub-agents unless the user or applicable AGENTS.md/skill instructions explicitly ask for sub-agents, delegation, or parallel agent work.
@@ -737,9 +734,8 @@ fn spawn_agent_tool_description_v2(
     let inherited_model_guidance = inherited_model_guidance.unwrap_or_default();
 
     let tool_description = format!(
-        r#"
-        {agent_role_guidance}
-        Spawns an agent to work on the specified task. If your current task is `/root/task1` and you spawn_agent with task_name "task_3" the agent will have canonical task name `/root/task1/task_3`.
+        r#"{agent_role_guidance}
+Spawns an agent to work on the specified task. If your current task is `/root/task1` and you spawn_agent with task_name "task_3" the agent will have canonical task name `/root/task1/task_3`.
 You are then able to refer to this agent as `task_3` or `/root/task1/task_3` interchangeably. However an agent `/root/task2/task_3` would only be able to communicate with this agent via its canonical name `/root/task1/task_3`.
 The spawned agent will have the same tools as you and the ability to spawn its own subagents.
 {inherited_model_guidance}
@@ -752,8 +748,7 @@ Note that passing `fork_turns="none"` will not pass any surrounding context to t
 
     if let Some(usage_hint_text) = usage_hint_text {
         return format!(
-            r#"
-        {tool_description}
+            r#"{tool_description}
 {usage_hint_text}"#
         );
     }
